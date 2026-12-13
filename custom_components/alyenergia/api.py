@@ -150,11 +150,11 @@ class AlyenergiaApi:
             "current_consumption": current_kwh,
             "current_cost": current_costs["total_eur"],
             "current_cost_breakdown": current_costs,
-            "current_mean_price": current_costs["sales_energy_eur"] / current_kwh if current_kwh else None,
+            "current_mean_price": _mean_energy_price_cents(invoice_current, current_kwh),
             "previous_consumption": previous_kwh,
             "previous_cost": previous_costs["total_eur"],
             "previous_cost_breakdown": previous_costs,
-            "previous_mean_price": previous_costs["sales_energy_eur"] / previous_kwh if previous_kwh else None,
+            "previous_mean_price": _mean_energy_price_cents(invoice_previous, previous_kwh),
             "latest_invoice_balance": latest_invoice.get("Balance"),
             "latest_invoice_date": latest_invoice.get("IssuedDate"),
         }
@@ -181,6 +181,14 @@ class AlyenergiaApi:
             "transfer_total_eur": round(transfer_total, 2),
             "total_eur": round(sales_total + transfer_total, 2),
         }
+
+
+def _mean_energy_price_cents(accumulation: Any, kwh: float) -> float | None:
+    items = _as_list(accumulation)
+    if len(items) == 1 and items[0].get("avgPricePerConsumption") is not None:
+        return round(float(items[0]["avgPricePerConsumption"]), 3)
+    energy_eur = _sum_field(accumulation, "invoiceAccumulationInEur")
+    return round(energy_eur / kwh * 100, 3) if kwh else None
 
 
 def _sum_field(accumulation: Any, field: str) -> float:

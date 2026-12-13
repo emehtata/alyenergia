@@ -15,10 +15,10 @@ from .coordinator import AlyenergiaCoordinator
 SENSORS = (
     ("current_consumption", "Current month consumption", "kWh", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL_INCREASING),
     ("current_cost", "Current month cost", "EUR", SensorDeviceClass.MONETARY, None),
-    ("current_mean_price", "Current month mean price", "EUR/kWh", None, SensorStateClass.MEASUREMENT),
+    ("current_mean_price", "Current month mean price", "c/kWh", None, SensorStateClass.MEASUREMENT),
     ("previous_consumption", "Previous month consumption", "kWh", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL),
     ("previous_cost", "Previous month cost", "EUR", SensorDeviceClass.MONETARY, None),
-    ("previous_mean_price", "Previous month mean price", "EUR/kWh", None, SensorStateClass.MEASUREMENT),
+    ("previous_mean_price", "Previous month mean price", "c/kWh", None, SensorStateClass.MEASUREMENT),
     ("latest_daily_consumption", "Latest reported day consumption", "kWh", SensorDeviceClass.ENERGY, None),
     ("latest_reported_date", "Latest reported day", None, SensorDeviceClass.DATE, None),
     ("latest_invoice_balance", "Latest invoice balance", "EUR", SensorDeviceClass.MONETARY, None),
@@ -41,6 +41,8 @@ class AlyenergiaSensor(CoordinatorEntity[AlyenergiaCoordinator], SensorEntity):
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = device_class
         self._attr_state_class = state_class
+        if unit == "c/kWh":
+            self._attr_suggested_display_precision = 2
 
     @property
     def native_value(self):
