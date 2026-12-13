@@ -11,6 +11,7 @@ import json
 from .const import API_URL
 
 _HELSINKI = ZoneInfo("Europe/Helsinki")
+_REJECTED_TOKEN_STATUSES = (400, 401, 403)
 
 
 class AlyenergiaApi:
@@ -29,7 +30,14 @@ class AlyenergiaApi:
         if not self.refresh_token:
             await self.async_login()
             return
-        data = await self._request("auth.refresh", {"refreshToken": self.refresh_token})
+        try:
+            data = await self._request("auth.refresh", {"refreshToken": self.refresh_token})
+        except aiohttp.ClientResponseError as err:
+            if err.status not in _REJECTED_TOKEN_STATUSES:
+                raise
+            self.refresh_token = None
+            await self.async_login()
+            return
         self._set_tokens(data)
 
     def _set_tokens(self, data: dict[str, Any]) -> None:
