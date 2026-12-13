@@ -13,5 +13,33 @@
     "error": {
       "invalid_auth": "Virheelliset kirjautumistiedot"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sähkön hinnat",
+        "description": "Kokonaishinta muodostuu kahdesta laskusta: sähkön myynnistä (Älyenergia) ja sähkön siirrosta (verkkoyhtiö). Kentät, joissa lukee 'tyhjä = rajapinnasta', luetaan Älyenergian rajapinnasta. Täytä ne vain, jos laskusi hinta on eri. Muutokset koskevat uusia tuotavia tunteja.",
+        "sections": {
+          "sales": {
+            "name": "Sähkön myynti",
+            "description": "Pörssihinta (varttihinnat, sis. ALV) tulee aina rajapinnasta. Rajapinnan arvot nyt: marginaali {api_margin} c/kWh, perusmaksu {api_sales_base_fee} €/kk.",
+            "data": {
+              "margin": "Marginaali (tyhjä = rajapinnasta)",
+              "sales_base_fee": "Perusmaksu (tyhjä = rajapinnasta)"
+            }
+          },
+          "transfer": {
+            "name": "Sähkön siirto",
+            "description": "Siirtohinta ja perusmaksu tulevat Älyenergian sovellukseen valitusta verkkoyhtiön hinnastosta: siirto {api_transfer_price} c/kWh, perusmaksu {api_transfer_base_fee} €/kk. Sähkövero ja huoltovarmuusmaksu eivät tule rajapinnasta, joten ne syötetään tähän (sis. ALV).",
+            "data": {
+              "transfer_price": "Siirtohinta (tyhjä = rajapinnasta)",
+              "transfer_base_fee": "Perusmaksu (tyhjä = rajapinnasta)",
+              "electricity_tax": "Sähkövero",
+              "supply_security_fee": "Huoltovarmuusmaksu"
+            }
+          }
+        }
+      }
+    }
   }
 }

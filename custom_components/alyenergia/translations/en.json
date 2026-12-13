@@ -13,5 +13,33 @@
     "error": {
       "invalid_auth": "Invalid authentication"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Electricity prices",
+        "description": "The total price consists of two invoices: electricity sales (Alyenergia) and grid transfer (distribution company). Fields marked 'empty = from API' are read from the Alyenergia API. Fill them in only if your invoice differs. Changes apply to newly imported hours.",
+        "sections": {
+          "sales": {
+            "name": "Electricity sales",
+            "description": "The spot price (15-minute prices, incl. VAT) always comes from the API. Current API values: margin {api_margin} c/kWh, base fee {api_sales_base_fee} €/month.",
+            "data": {
+              "margin": "Margin (empty = from API)",
+              "sales_base_fee": "Base fee (empty = from API)"
+            }
+          },
+          "transfer": {
+            "name": "Grid transfer",
+            "description": "The transfer price and base fee come from the distribution tariff selected in the Alyenergia app: transfer {api_transfer_price} c/kWh, base fee {api_transfer_base_fee} €/month. Electricity tax and the security of supply fee are not provided by the API, so enter them here (incl. VAT).",
+            "data": {
+              "transfer_price": "Transfer price (empty = from API)",
+              "transfer_base_fee": "Base fee (empty = from API)",
+              "electricity_tax": "Electricity tax",
+              "supply_security_fee": "Security of supply fee"
+            }
+          }
+        }
+      }
+    }
   }
 }

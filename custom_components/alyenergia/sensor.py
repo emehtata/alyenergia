@@ -48,5 +48,11 @@ class AlyenergiaSensor(CoordinatorEntity[AlyenergiaCoordinator], SensorEntity):
         return date.fromisoformat(value) if self._key == "latest_reported_date" and value else value
 
     @property
+    def extra_state_attributes(self):
+        if self.coordinator.data and self._key in ("current_cost", "previous_cost"):
+            return self.coordinator.data.get(f"{self._key}_breakdown")
+        return None
+
+    @property
     def device_info(self) -> DeviceInfo:
         return DeviceInfo(identifiers={(DOMAIN, self.coordinator.entry.entry_id)}, name="Vihrea Alyenergia", manufacturer="Vihrea Alyenergia")
