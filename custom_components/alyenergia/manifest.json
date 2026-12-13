@@ -5,7 +5,7 @@
   "config_flow": true,
   "documentation": "https://github.com/emehtata/alyenergia",
   "requirements": [],
-  "dependencies": [],
+  "dependencies": ["recorder"],
   "codeowners": [],
   "iot_class": "cloud_polling"
 }
